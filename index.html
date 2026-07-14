@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super 13 — Football Pools | Board Proposal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root { --red: #d21f26; --ink: #14151a; --muted: #5f6068; --line: #e6e6ea; --bg: #fafafa; --card: #ffffff; --blue: #2a78d6; --green: #1baf7a; --amber: #eda100; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { border-bottom: 3px solid var(--red); padding-bottom: 24px; margin-bottom: 40px; }
+  .kicker { color: var(--red); font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 8px 0 8px; }
+  .sub { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 21px; margin: 48px 0 12px; padding-top: 8px; }
+  h2 .num { color: var(--red); margin-right: 8px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  p { margin: 0 0 12px; font-size: 15px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; background: var(--card); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-top: 2px solid var(--ink); }
+  .indent { color: var(--muted); padding-left: 26px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi .value { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .kpi .value.red { color: var(--red); }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 28px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .ctrl label b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--red); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); margin: 6px 0 4px; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .sq { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .chartbox { position: relative; height: 280px; }
+  .chartbox.small { height: 230px; }
+  .note { font-size: 13px; color: var(--muted); }
+  .badge { display: inline-block; background: #fdecec; color: var(--red); font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; margin-left: 8px; vertical-align: middle; }
+  ul { margin: 0 0 12px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+  footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 12.5px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  @media print { .wrap { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Superbet Poland · Commercial · Board proposal · Draft for discussion</div>
+  <h1>Super 13 — a football pools product</h1>
+  <div class="sub">A pool-betting game on football results: 10 PLN minimum ticket, a rolling jackpot, 50% product margin, zero trading risk. Prepared July 2026.</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Weekly players (base case)</div><div class="value">32,000</div></div>
+  <div class="kpi"><div class="label">Annual turnover</div><div class="value">28.8M PLN</div></div>
+  <div class="kpi"><div class="label">Annual net margin</div><div class="value red">10.9M PLN</div></div>
+  <div class="kpi"><div class="label">Trading risk</div><div class="value">Zero</div></div>
+</div>
+
+<h2><span class="num">1.</span>What is pool betting?</h2>
+<p>Pool betting is a form of mutual wagering in which players <b>bet against each other, not against the bookmaker</b>. All stakes go into a common pool; players who correctly predict the results share the pool between them. The operator sets no odds and carries no trading risk — it simply retains a fixed commission (margin) from every ticket sold.</p>
+<table>
+  <tr><th></th><th>Fixed-odds betting (Superbet today)</th><th>Football pools (new product)</th></tr>
+  <tr><td>Player's counterparty</td><td>The bookmaker</td><td>Other players</td></tr>
+  <tr><td>Payout</td><td>Stake × odds, known upfront</td><td>Share of the pool, depends on number of winners</td></tr>
+  <tr><td>Operator risk</td><td>Yes — trading exposure</td><td><b>Zero</b> — fixed commission on turnover</td></tr>
+  <tr><td>Core appeal</td><td>Sports knowledge, control</td><td>A shot at a life-changing win for a small stake</td></tr>
+  <tr><td>Legal status (PL)</td><td>Mutual wager — licensed</td><td>Mutual wager under the Gambling Act of 19 Nov 2009 — licensed, 12% tax on stakes</td></tr>
+</table>
+<p>The model is familiar from Lotto and from British football pools. <b>No licensed bookmaker in Poland offers it — we would be first.</b></p>
+
+<h2><span class="num">2.</span>How it would work at Superbet — "Super 13"</h2>
+<p>The player would predict the outcome (1 / X / 2) of <b>13 matches from a round</b> selected by us (Ekstraklasa + top European leagues). A ticket costs <b>from 10 PLN</b>; players can buy multiple tickets. After the last match, the pool is settled:</p>
+<table>
+  <tr><th>Element</th><th class="r">Share of stakes</th><th class="r">At 640k PLN turnover / round</th></tr>
+  <tr><td>Prize pool for players</td><td class="r">50%</td><td class="r">320,000 PLN</td></tr>
+  <tr><td class="indent">— Jackpot (13/13 correct), 70% of pool</td><td class="r"></td><td class="r">224,000 PLN</td></tr>
+  <tr><td class="indent">— 2nd tier (12 correct), 20% of pool</td><td class="r"></td><td class="r">64,000 PLN</td></tr>
+  <tr><td class="indent">— 3rd tier (11 correct), 10% of pool</td><td class="r"></td><td class="r">32,000 PLN</td></tr>
+  <tr><td><b>Product margin (Superbet)</b></td><td class="r"><b>50%</b></td><td class="r"><b>320,000 PLN</b></td></tr>
+  <tr><td class="indent">— of which gaming tax (12% of stakes)</td><td class="r"></td><td class="r">76,800 PLN</td></tr>
+  <tr class="total"><td>Net margin to Superbet (38%)</td><td class="r"></td><td class="r">243,200 PLN</td></tr>
+</table>
+
+<div class="card">
+  <h3 style="margin-top:0">The jackpot rollover — the engine of the product</h3>
+  <p>If no one hits 13/13 in a given round, the jackpot <b>does not expire — it rolls over</b> to the next round and keeps growing. Hitting 13 results is hard (purely at random: 1 in ~1.6 million combinations), so the jackpot will regularly build for many weeks. This is exactly the mechanic behind Lotto rollovers and the UK's Colossus Bets. A growing jackpot is self-funding marketing: <i>"3 million PLN waiting at Superbet — for a 10 PLN ticket."</i> Lower prize tiers (12 and 11 correct) pay out every round, so players win something regularly even while the jackpot builds.</p>
+</div>
+
+<div class="legend">
+  <span><span class="sq" style="background:var(--blue)"></span>Prize pool for players 50%</span>
+  <span><span class="sq" style="background:var(--green)"></span>Superbet net margin 38%</span>
+  <span><span class="sq" style="background:var(--amber)"></span>Gaming tax 12%</span>
+</div>
+<div class="chartbox small"><canvas id="splitChart" role="img" aria-label="Split of every 10 PLN stake: 5.00 prize pool, 3.80 net margin, 1.20 tax"></canvas></div>
+<p class="note" style="text-align:center">Every 10 PLN ticket: 5.00 PLN to the players' pool · 3.80 PLN net margin · 1.20 PLN gaming tax</p>
+
+<h2><span class="num">3.</span>Financial model <span class="badge">Interactive</span></h2>
+<p>Our strongest internal proof point: <b>SuperGame — our free-to-play score-prediction game with a jackpot — averages 80,000 weekly actives.</b> It is the same player motivation and mechanic as football pools. Assuming ~40% of that base converts to real-money play, we project <b>32,000 weekly players from launch</b>, acquired at effectively zero CAC. Adjust the assumptions below — all figures and charts update live.</p>
+
+<div class="card">
+  <div class="controls">
+    <div class="ctrl"><label>Weekly players <b id="playersOut">32,000</b></label><input type="range" id="players" min="5000" max="80000" step="1000" value="32000"></div>
+    <div class="ctrl"><label>Tickets per player / round <b id="ticketsOut">2</b></label><input type="range" id="tickets" min="1" max="5" step="1" value="2"></div>
+    <div class="ctrl"><label>Ticket price (PLN) <b id="stakeOut">10</b></label><input type="range" id="stake" min="5" max="50" step="5" value="10"></div>
+    <div class="ctrl"><label>Rounds per year <b id="roundsOut">45</b></label><input type="range" id="rounds" min="30" max="52" step="1" value="45"></div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Turnover / round</div><div class="value" id="kTurnR">—</div></div>
+  <div class="kpi"><div class="label">Jackpot seed / round</div><div class="value" id="kJack">—</div></div>
+  <div class="kpi"><div class="label">Annual turnover</div><div class="value" id="kTurnY">—</div></div>
+  <div class="kpi"><div class="label">Annual net margin</div><div class="value red" id="kNetY">—</div></div>
+</div>
+
+<table>
+  <tr><th>Position</th><th class="r">Per round</th><th class="r">Per year</th></tr>
+  <tr><td>Turnover (stakes)</td><td class="r" id="tTurnR">—</td><td class="r" id="tTurnY">—</td></tr>
+  <tr><td>Prize pool (50%)</td><td class="r" id="tPoolR">—</td><td class="r" id="tPoolY">—</td></tr>
+  <tr><td>Product margin (50%)</td><td class="r" id="tMarR">—</td><td class="r" id="tMarY">—</td></tr>
+  <tr><td>Gaming tax (12% of stakes)</td><td class="r" id="tTaxR">—</td><td class="r" id="tTaxY">—</td></tr>
+  <tr class="total"><td>Net margin to Superbet (38%)</td><td class="r" id="tNetR">—</td><td class="r" id="tNetY">—</td></tr>
+</table>
+<p class="note">Base case: 32,000 players × 2 tickets × 10 PLN = 640,000 PLN per round → 28.8M PLN turnover and 10.9M PLN net margin per year (45 rounds). Costs (platform integration, marketing, ops) are not included and estimated at 8–12M PLN in year 1 — the product is margin-positive from a fraction of the base-case volume.</p>
+
+<h3>Jackpot build-up simulation</h3>
+<p>If no one hits 13/13, the jackpot seed from each round accumulates. The dashed line adds the snowball effect — rising jackpots attract new players (+10% per rollover round), which grows the pool even faster.</p>
+<div class="legend">
+  <span><span class="sq" style="background:var(--blue)"></span>Constant turnover (solid)</span>
+  <span><span class="sq" style="background:var(--green)"></span>Snowball: +10% players per round (dashed)</span>
+</div>
+<div class="chartbox"><canvas id="jackpotChart" role="img" aria-label="Jackpot accumulation over 12 rounds without a winner"></canvas></div>
+
+<h2><span class="num">4.</span>Why this makes sense</h2>
+<ul>
+  <li><b>Proven demand, zero CAC:</b> 80k of our customers already predict scores every week in SuperGame. Super 13 monetises an existing behaviour and gives F2P players a real-money step-up path.</li>
+  <li><b>First-mover advantage:</b> no licensed Polish bookmaker offers pools — a differentiator STS and Fortuna cannot copy quickly.</li>
+  <li><b>Riskless, predictable margin:</b> 50% of turnover is ours by design; no odds compilation, no exposure management.</li>
+  <li><b>Self-funding marketing:</b> every rollover is a headline; cumulating jackpots did the advertising for Lotto and Colossus Bets.</li>
+  <li><b>Cross-sell:</b> every pools player is a natural candidate for fixed-odds betting (assumption: +10–15% sportsbook activity).</li>
+</ul>
+
+<footer>
+  Sources: Polish Gambling Act of 19 Nov 2009 (isap.sejm.gov.pl) · podatki.gov.pl (gaming tax rates) · iGaming Polska / Ministry of Finance market data · Colossus Bets (pool mechanics benchmark).<br>
+  Financial figures in sections 2 and 4 are model assumptions for discussion, to be validated against internal data. Prepared by Commercial · Superbet Poland · July 2026.
+</footer>
+
+</div>
+<script>
+const fmt = n => {
+  if (Math.abs(n) >= 1e6) return (n / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'M PLN';
+  return Math.round(n).toLocaleString('en-US') + ' PLN';
+};
+const el = id => document.getElementById(id);
+
+new Chart(el('splitChart'), {
+  type: 'doughnut',
+  data: { labels: ['Prize pool', 'Superbet net margin', 'Gaming tax'],
+    datasets: [{ data: [50, 38, 12], backgroundColor: ['#2a78d6', '#1baf7a', '#eda100'], borderWidth: 2, borderColor: '#fafafa' }] },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false } } }
+});
+
+const jc = new Chart(el('jackpotChart'), {
+  type: 'line',
+  data: { labels: [], datasets: [
+    { label: 'Constant turnover', data: [], borderColor: '#2a78d6', backgroundColor: 'rgba(42,120,214,0.10)', borderWidth: 2, pointRadius: 3, fill: true },
+    { label: 'Snowball (+10%/round)', data: [], borderColor: '#1baf7a', borderWidth: 2, borderDash: [6, 4], pointRadius: 3, pointStyle: 'rect', fill: false }
+  ]},
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y.toFixed(2) + 'M PLN' } } },
+    scales: { x: { grid: { display: false } },
+      y: { title: { display: true, text: 'Jackpot (M PLN)' }, ticks: { callback: v => v.toFixed(1) } } } }
+});
+
+function recalc() {
+  const players = +el('players').value, tickets = +el('tickets').value, stake = +el('stake').value, rounds = +el('rounds').value;
+  el('playersOut').textContent = players.toLocaleString('en-US');
+  el('ticketsOut').textContent = tickets;
+  el('stakeOut').textContent = stake;
+  el('roundsOut').textContent = rounds;
+
+  const turnR = players * tickets * stake;
+  const poolR = turnR * 0.5, marR = turnR * 0.5, taxR = turnR * 0.12, netR = turnR * 0.38;
+  const jackR = poolR * 0.7;
+
+  el('kTurnR').textContent = fmt(turnR);
+  el('kJack').textContent = fmt(jackR);
+  el('kTurnY').textContent = fmt(turnR * rounds);
+  el('kNetY').textContent = fmt(netR * rounds);
+
+  el('tTurnR').textContent = fmt(turnR); el('tTurnY').textContent = fmt(turnR * rounds);
+  el('tPoolR').textContent = fmt(poolR); el('tPoolY').textContent = fmt(poolR * rounds);
+  el('tMarR').textContent = fmt(marR); el('tMarY').textContent = fmt(marR * rounds);
+  el('tTaxR').textContent = fmt(taxR); el('tTaxY').textContent = fmt(taxR * rounds);
+  el('tNetR').textContent = fmt(netR); el('tNetY').textContent = fmt(netR * rounds);
+
+  const labels = [], flat = [], snow = [];
+  let s = 0;
+  for (let i = 0; i < 12; i++) {
+    labels.push('Round ' + (i + 1));
+    flat.push(Math.round(jackR * (i + 1) / 1e4) / 100);
+    s += jackR * Math.pow(1.1, i);
+    snow.push(Math.round(s / 1e4) / 100);
+  }
+  jc.data.labels = labels;
+  jc.data.datasets[0].data = flat;
+  jc.data.datasets[1].data = snow;
+  jc.update();
+}
+['players', 'tickets', 'stake', 'rounds'].forEach(id => el(id).addEventListener('input', recalc));
+recalc();
+</script>
+</body>
+</html>
